@@ -1,0 +1,188 @@
+/* ============================================================
+   Sanrio Sweet Lolita Design Tokens & 4 Dreamy Sky Palettes
+   Derived directly from themes/sweet-lolita.json:
+   background #fff6fa, foreground #3d2838, primary #c84682,
+   sidebar #f2ecfa, card #fde4f0, cardBorder #df8cb9aa
+   ============================================================ */
+
+:root {
+  /* Typography */
+  --font-serif: "Newsreader", "Noto Serif SC", "Songti SC", "STSong", "Georgia", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+
+  /* Core Ink & Berry-Rose Accents (sweet-lolita.json) */
+  --ink-primary: #3d2838;
+  --ink-secondary: #684962;
+  --ink-muted: #8b7286;
+  --ink-subtle: #a0889c;
+
+  --accent-dark: #c84682;
+  --accent-dark-grad: linear-gradient(135deg, #d85792 0%, #bd3c79 100%);
+  --accent-dark-hover: #b43b7a;
+  --accent-dark-text: #ffffff;
+
+  --flag-crimson: #d84b86;
+  --flag-gold: #e6a84c;
+  --success-olive: #3f7450;
+  --danger-rose: #c43a58;
+
+  /* Frosted Sweet Lolita Glass Surfaces */
+  --glass-sidebar-bg: rgba(244, 238, 252, 0.78);
+  --glass-sidebar-border: rgba(220, 166, 203, 0.72);
+  --glass-card-bg: rgba(255, 246, 250, 0.72);
+  --glass-card-bg-strong: rgba(253, 228, 240, 0.78);
+  --glass-card-border: rgba(223, 140, 185, 0.54);
+  --glass-pill-bg: rgba(255, 248, 252, 0.84);
+  --glass-pill-border: rgba(223, 152, 192, 0.68);
+  --glass-input-bg: rgba(255, 255, 255, 0.88);
+  --glass-input-border: rgba(220, 166, 203, 0.66);
+  --glass-hover: rgba(253, 228, 240, 0.72);
+
+  --shadow-sidebar: 0 18px 46px rgba(176, 94, 144, 0.13);
+  --shadow-card: 0 10px 28px rgba(176, 94, 144, 0.09);
+  --shadow-pill: 0 4px 16px rgba(176, 94, 144, 0.10);
+
+  /* Radii */
+  --radius-sidebar: 26px;
+  --radius-card: 22px;
+  --radius-input: 13px;
+  --radius-btn: 13px;
+  --radius-pill: 999px;
+
+  /* Floating Pastel Orbs & Hearts */
+  --orb-fill: rgba(242, 182, 216, 0.45);
+  --petal-fill: rgba(228, 164, 204, 0.36);
+
+  /* Wallpaper & Veil */
+  --wallpaper-opacity: 0.78;
+  --wallpaper-filter: saturate(1.04);
+  --veil-bg: radial-gradient(ellipse at 50% 45%, rgba(255, 246, 250, 0.62) 0%, rgba(255, 246, 250, 0.25) 68%, rgba(242, 236, 250, 0.12) 100%);
+
+  /* Background Gradient (Dusk = Signature Sweet Lolita Pink-Lavender) */
+  --bg-gradient: linear-gradient(
+    180deg,
+    #fbd7ea 0%,
+    #fde6f2 28%,
+    #fff4f9 52%,
+    #f6e8fa 78%,
+    #f9e2f0 100%
+  );
+  --bg-gradient-subpage: radial-gradient(circle at 16% 12%, rgba(250, 204, 230, 0.75) 0%, transparent 48%),
+    radial-gradient(circle at 86% 16%, rgba(230, 212, 250, 0.72) 0%, transparent 52%),
+    linear-gradient(170deg, #ffeef6 0%, #fff6fa 45%, #f5ecfb 82%, #fce9f3 100%);
+
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ============================================================
+   DAWN THEME (草莓奶霜 / Strawberry Cream)
+   ============================================================ */
+html[data-theme="dawn"] {
+  --accent-dark: #d1537c;
+  --accent-dark-grad: linear-gradient(135deg, #e56a92 0%, #c74772 100%);
+  --accent-dark-hover: #bd3f69;
+  --bg-gradient: linear-gradient(
+    180deg,
+    #ffd7e4 0%,
+    #ffe8e5 32%,
+    #fff5ef 56%,
+    #fce9f0 82%,
+    #f9dfea 100%
+  );
+  --bg-gradient-subpage: radial-gradient(circle at 18% 12%, rgba(255, 208, 200, 0.72) 0%, transparent 52%),
+    radial-gradient(circle at 84% 14%, rgba(252, 198, 224, 0.7) 0%, transparent 50%),
+    linear-gradient(170deg, #ffedf2 0%, #fff7f3 50%, #fcebf2 100%);
+  --orb-fill: rgba(255, 198, 196, 0.48);
+  --petal-fill: rgba(244, 168, 190, 0.38);
+  --wallpaper-opacity: 0.74;
+  --wallpaper-filter: sepia(0.06) saturate(1.08);
+}
+
+/* ============================================================
+   DAY THEME (玉桂晴空 / Cinnamoroll Sky)
+   ============================================================ */
+html[data-theme="day"] {
+  --accent-dark: #b65392;
+  --accent-dark-grad: linear-gradient(135deg, #c96aa6 0%, #a54383 100%);
+  --accent-dark-hover: #9c3b7a;
+  --glass-sidebar-bg: rgba(238, 245, 255, 0.80);
+  --glass-sidebar-border: rgba(182, 204, 240, 0.72);
+  --glass-card-bg: rgba(252, 252, 255, 0.76);
+  --glass-card-border: rgba(196, 184, 232, 0.56);
+  --bg-gradient: linear-gradient(
+    180deg,
+    #cbe5ff 0%,
+    #e2f0ff 30%,
+    #f7f4ff 58%,
+    #f9ebf7 84%,
+    #f4e5f8 100%
+  );
+  --bg-gradient-subpage: radial-gradient(circle at 18% 10%, rgba(194, 226, 255, 0.8) 0%, transparent 50%),
+    radial-gradient(circle at 84% 16%, rgba(244, 204, 234, 0.65) 0%, transparent 52%),
+    linear-gradient(170deg, #e5f2ff 0%, #f8f5ff 52%, #fbeff8 100%);
+  --orb-fill: rgba(188, 220, 252, 0.52);
+  --petal-fill: rgba(198, 186, 240, 0.36);
+  --wallpaper-opacity: 0.62;
+  --wallpaper-filter: hue-rotate(-14deg) saturate(0.95);
+}
+
+/* ============================================================
+   DUSK THEME (甜心洛丽塔 / Signature Sweet Lolita)
+   ============================================================ */
+html[data-theme="dusk"] {
+  --wallpaper-opacity: 0.80;
+}
+
+/* ============================================================
+   NIGHT THEME (库洛米星夜 / Kuromi Starry Velvet)
+   ============================================================ */
+html[data-theme="night"] {
+  --ink-primary: #fdf4fb;
+  --ink-secondary: #e2cee4;
+  --ink-muted: #bea4c4;
+  --ink-subtle: #9a80a4;
+
+  --accent-dark: #f28cc0;
+  --accent-dark-grad: linear-gradient(135deg, #f8a2cf 0%, #e06ca8 100%);
+  --accent-dark-hover: #ffadd8;
+  --accent-dark-text: #27152e;
+
+  --flag-crimson: #ff7fb8;
+  --flag-gold: #ffd479;
+  --success-olive: #92d8a8;
+  --danger-rose: #ff7f9d;
+
+  --glass-sidebar-bg: rgba(36, 23, 52, 0.72);
+  --glass-sidebar-border: rgba(236, 174, 220, 0.24);
+  --glass-card-bg: rgba(38, 24, 56, 0.66);
+  --glass-card-bg-strong: rgba(50, 32, 72, 0.76);
+  --glass-card-border: rgba(236, 174, 220, 0.22);
+  --glass-pill-bg: rgba(48, 31, 70, 0.76);
+  --glass-pill-border: rgba(236, 174, 220, 0.26);
+  --glass-input-bg: rgba(26, 16, 40, 0.72);
+  --glass-input-border: rgba(236, 174, 220, 0.24);
+  --glass-hover: rgba(242, 140, 192, 0.16);
+
+  --shadow-sidebar: 0 18px 48px rgba(10, 4, 20, 0.48);
+  --shadow-card: 0 10px 30px rgba(10, 4, 20, 0.38);
+  --shadow-pill: 0 4px 16px rgba(10, 4, 20, 0.32);
+
+  --orb-fill: rgba(190, 120, 214, 0.24);
+  --petal-fill: rgba(238, 142, 196, 0.18);
+
+  --wallpaper-opacity: 0.18;
+  --wallpaper-filter: hue-rotate(-12deg) brightness(0.65) saturate(1.1);
+  --veil-bg: radial-gradient(ellipse at 50% 45%, rgba(28, 18, 44, 0.56) 0%, rgba(24, 15, 38, 0.24) 70%, transparent 100%);
+
+  --bg-gradient: linear-gradient(
+    180deg,
+    #1c132b 0%,
+    #2d1d45 30%,
+    #452b63 56%,
+    #35234e 82%,
+    #241736 100%
+  );
+  --bg-gradient-subpage: radial-gradient(circle at 18% 12%, rgba(114, 62, 138, 0.58) 0%, transparent 50%),
+    radial-gradient(circle at 82% 16%, rgba(138, 58, 114, 0.42) 0%, transparent 52%),
+    linear-gradient(170deg, #1d132c 0%, #31204a 48%, #241736 100%);
+}

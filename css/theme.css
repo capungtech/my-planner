@@ -1,0 +1,45 @@
+/* ===== TEMA: pastel mobile-app. Ubah warna di :root ===== */
+:root,:root[data-theme]{
+  --pink:#ee6c85;--teal:#3f8f80;--orange:#f8b13c;--lav:#aaa7f6;--peach:#ffa366;--cream:#fbfbe8;--dark:#1f1a17;
+  --font-serif:"Outfit",system-ui,sans-serif;--font-sans:"Outfit",system-ui,sans-serif;
+  --ink-primary:#1f1a17;--ink-secondary:#4d4540;--ink-muted:#6f6661;--ink-subtle:#8d847e;
+  --accent-dark:#1f1a17;--accent-dark-grad:#1f1a17;--accent-dark-hover:#3a322d;--accent-dark-text:#fff;--flag-crimson:#ee6c85;
+  --glass-card-bg:#fff;--glass-card-bg-strong:var(--cream);--glass-card-border:transparent;
+  --glass-pill-bg:#fff;--glass-pill-border:transparent;--glass-input-bg:#f5f3f0;--glass-input-border:transparent;--glass-hover:#f1eeff;
+  --shadow-card:0 12px 30px #5a2a4a14;--shadow-pill:0 3px 10px #5a2a4a14;
+  --radius-card:30px;--radius-input:16px;--radius-btn:999px;--radius-sidebar:32px;
+}
+body{background:linear-gradient(160deg,#fde2f5,#fdeedc) fixed;color:var(--ink-primary);font-family:var(--font-sans)}
+.glass-card,.glass-card-strong{background:#fff;border:0;box-shadow:var(--shadow-card);backdrop-filter:none;border-radius:var(--radius-card)}
+.page-title,.card-title,.today-greeting{font-style:normal;font-weight:700;letter-spacing:-.02em}
+.btn-dark{background:var(--dark);border-radius:999px;border:0}.btn-ghost{border-radius:999px;background:#f5f3f0;border:0}
+/* Menu gelap */
+body .sidebar{background:var(--dark);border:0;backdrop-filter:none}
+body .sidebar :is(.nav-item,.footer-icon-btn,.footer-mini-btn,.dot-matrix-year,.save-status){color:#cfc8c3;--dot:#fff}
+body .sidebar .nav-item{border-radius:999px;background:none;border:0}
+body .sidebar .nav-item.active{background:#fff;color:var(--dark)}
+/* Hero "Hari ini" */
+.today-hero{background:var(--pink);color:#fff;border-radius:36px;padding:24px;margin-bottom:18px}
+.today-hero :is(.today-greeting,.greeting-name,.word-of-year-row,.word-of-year-val,.word-edit-btn){color:#fff}
+.today-hero .status-pill,.today-hero .date-label-btn,.today-hero .date-nav-arrow{background:#fff;color:var(--dark);border:0;border-radius:999px}
+.hero-stats{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:space-between;background:var(--cream);color:var(--dark);border-radius:28px;padding:22px;margin-top:20px}
+.big-pct{font-size:clamp(64px,14vw,104px);font-weight:700;line-height:.9;letter-spacing:-.04em}.big-pct small{display:block;font-size:15px;font-weight:500;letter-spacing:0;margin-top:10px}
+.bars{display:flex;gap:10px;flex:1;max-width:360px;min-width:230px}.bar-day{flex:1;display:grid;justify-items:center;gap:6px;font-size:12px}
+.bar-day span{width:100%;max-width:34px;height:110px;display:flex;align-items:flex-end;background:#ecebd6;border-radius:99px;overflow:hidden}
+.bar-day i{width:100%;background:var(--peach);border-radius:99px}.bar-day:last-child i{background:var(--teal)}
+/* Blok warna */
+.reset-banner-card{background:var(--teal)!important;color:#fff}.reset-banner-card :is(.card-title,.card-subtitle){color:#fff}.reset-banner-card .btn-dark{background:#fff;color:var(--dark)}
+.grid-2>.glass-card:first-child{background:#eeedff}.grid-2>.glass-card:nth-child(2){background:#fff0e3}
+.progress-bar-fill{background:var(--teal)}.progress-ring-fill{stroke:var(--teal)}
+.kanban-col:nth-child(3n+1){background:#eeedff}.kanban-col:nth-child(3n+2){background:#fff0e3}.kanban-col:nth-child(3n){background:#e2f3ee}
+.vision-tile{border-radius:28px}
+@media (max-width:960px){
+  body .mobile-header,body .sidebar-scrim,body .sidebar-top,body .save-status{display:none}
+  body .app-shell{display:block}
+  body .sidebar{position:fixed;z-index:50;inset:auto 10px calc(10px + env(safe-area-inset-bottom)) 10px;width:auto;height:auto;min-height:0;transform:none;flex-direction:row;align-items:center;padding:8px;gap:6px;margin:0}
+  body .sidebar-nav{display:flex;flex-direction:row;overflow-x:auto;flex:1;min-width:0;gap:4px;margin:0}
+  body .sidebar .nav-item{flex:0 0 auto;width:auto;flex-direction:column;gap:2px;padding:8px 12px;font-size:11px}
+  body .sidebar-footer,body .sidebar-footer-actions{display:flex;flex-direction:column;padding:0;margin:0;border:0;gap:2px}
+  body .main-content{margin:0;padding:14px 14px 110px}
+  .hero-stats{padding:18px}
+}

@@ -1,0 +1,407 @@
+/* ============================================================
+   Reset, Sanrio Lace Wallpaper Backdrop, Sidebar & Page Layout
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  min-height: 100%;
+  font-family: var(--font-sans);
+  color: var(--ink-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+body {
+  position: relative;
+  background: transparent;
+  transition: color 0.45s var(--ease-smooth);
+}
+
+/* Soft rose scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(200, 70, 130, 0.24);
+  border-radius: 999px;
+}
+html[data-theme="night"] ::-webkit-scrollbar-thumb {
+  background: rgba(242, 140, 192, 0.28);
+}
+
+/* Fixed Background Backdrop */
+.bg-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bg-sky-gradient {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-gradient);
+  transition: background 0.65s var(--ease-smooth);
+}
+
+body.subpage-mode .bg-sky-gradient {
+  background: var(--bg-gradient-subpage);
+}
+
+/* Sweet Lolita Lace & Roses Wallpaper Frame */
+.bg-wallpaper {
+  position: absolute;
+  inset: 0;
+  background-image: url('../assets/sanrio/chat-sweet-lolita.webp');
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  opacity: var(--wallpaper-opacity);
+  filter: var(--wallpaper-filter);
+  transition: opacity 0.55s ease, filter 0.55s ease;
+}
+
+.bg-wallpaper-veil {
+  position: absolute;
+  inset: 0;
+  background: var(--veil-bg);
+  transition: background 0.55s ease;
+}
+
+.bg-botanicals {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.9;
+}
+
+.bg-botanicals .orb {
+  fill: var(--orb-fill);
+  transition: fill 0.65s ease;
+}
+
+.bg-botanicals .petal path {
+  fill: var(--petal-fill);
+  transition: fill 0.65s ease;
+}
+
+/* Full-bleed Sanrio Sugar-Hill Climb Stage (Today view) */
+.mountain-stage-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 590px;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  visibility: visible;
+  transition: opacity 0.18s ease, visibility 0.18s ease;
+}
+
+body.subpage-mode .mountain-stage-bg {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Main App Shell */
+.app-shell {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  min-height: 100vh;
+  max-width: 1460px;
+  margin: 0 auto;
+  padding: 18px 28px 48px 18px;
+  gap: 28px;
+}
+
+/* Floating Left Lavender-Rose Frosted Sidebar */
+.sidebar {
+  position: sticky;
+  top: 18px;
+  height: calc(100vh - 36px);
+  width: 212px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 14px 16px;
+  border-radius: var(--radius-sidebar);
+  background: var(--glass-sidebar-bg);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  border: 1.5px solid var(--glass-sidebar-border);
+  box-shadow: var(--shadow-sidebar), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  z-index: 30;
+  overflow: hidden;
+  transition: background 0.45s ease, border-color 0.45s ease, transform 0.35s var(--ease-smooth);
+}
+
+/* Delicate scalloped lace border at top of sidebar */
+.sidebar-lace-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 7px;
+  background-image: radial-gradient(circle at 7px 0, rgba(255, 255, 255, 0.85) 5px, transparent 5.6px);
+  background-size: 14px 7px;
+  background-repeat: repeat-x;
+  opacity: 0.78;
+  pointer-events: none;
+}
+html[data-theme="night"] .sidebar-lace-top {
+  opacity: 0.25;
+}
+
+.sidebar-top {
+  padding: 6px 6px 16px;
+}
+
+.year-logo-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 3px 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 12px;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.year-logo-btn:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+.sidebar-brand-emblem {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  object-fit: cover;
+  box-shadow: 0 3px 10px rgba(200, 70, 130, 0.2);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  flex-shrink: 0;
+}
+
+.dot-matrix-year {
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent-dark);
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 10px 13px;
+  border: none;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.nav-item:hover {
+  background: var(--glass-hover);
+  color: var(--ink-primary);
+}
+
+.nav-item.active {
+  background: var(--accent-dark-grad);
+  color: var(--accent-dark-text);
+  font-weight: 600;
+  box-shadow: 0 6px 16px rgba(200, 70, 130, 0.26);
+}
+
+.nav-item svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  stroke-width: 1.8;
+}
+
+.nav-currency-glyph {
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.sidebar-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 6px 2px;
+  margin-top: 8px;
+  border-top: 1px dashed rgba(200, 120, 165, 0.32);
+}
+
+.save-status {
+  font-size: 12px;
+  color: var(--ink-subtle);
+  font-weight: 500;
+}
+
+.sidebar-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.footer-mini-btn {
+  background: rgba(255, 255, 255, 0.52);
+  border: 1px solid var(--glass-card-border);
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+html[data-theme="night"] .footer-mini-btn {
+  background: rgba(255, 255, 255, 0.08);
+}
+.footer-mini-btn:hover {
+  background: var(--glass-hover);
+  color: var(--ink-primary);
+}
+
+.footer-icon-btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.footer-icon-btn:hover {
+  background: var(--glass-hover);
+  color: var(--ink-primary);
+}
+.footer-icon-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Main Content Area */
+.main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 6px 40px;
+  position: relative;
+}
+
+.page-view {
+  position: relative;
+}
+
+/* Mobile Header (hidden on desktop) */
+.mobile-header,
+.sidebar-scrim {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .app-shell {
+    flex-direction: column;
+    padding: 12px 14px 48px;
+    gap: 14px;
+  }
+
+  .mobile-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-radius: 18px;
+    background: var(--glass-sidebar-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1.5px solid var(--glass-sidebar-border);
+    position: sticky;
+    top: 10px;
+    z-index: 35;
+  }
+
+  .mobile-menu-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    border: 1px solid var(--glass-card-border);
+    background: var(--glass-pill-bg);
+    color: var(--ink-primary);
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    bottom: 12px;
+    height: auto;
+    width: 228px;
+    transform: translateX(-265px);
+    z-index: 60;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-scrim {
+    position: fixed;
+    inset: 0;
+    background: rgba(61, 40, 56, 0.3);
+    backdrop-filter: blur(4px);
+    z-index: 50;
+  }
+  .sidebar-scrim.open {
+    display: block;
+  }
+
+  .mountain-stage-bg {
+    height: 525px;
+  }
+}
