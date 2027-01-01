@@ -43,3 +43,14 @@ body .sidebar .nav-item.active{background:#fff;color:var(--dark)}
   body .main-content{margin:0;padding:14px 14px 110px}
   .hero-stats{padding:18px}
 }
+
+/* ===== MODE GELAP ===== */
+:root.gelap[data-theme]{--ink-primary:#f5efe9;--ink-secondary:#d6cdc6;--ink-muted:#b3aaa3;--ink-subtle:#938a84;--glass-card-bg:#26212e;--glass-card-bg-strong:#2e2937;--glass-pill-bg:#332e3d;--glass-input-bg:#1c1823;--glass-hover:#3a3446;--cream:#2e2937;--accent-dark:#ee6c85;--accent-dark-grad:#ee6c85;--accent-dark-hover:#d95b74}
+.gelap body{background:#15121a}
+.gelap .glass-card,.gelap .glass-card-strong{background:#26212e}
+.gelap .grid-2>.glass-card:first-child,.gelap .kanban-col:nth-child(3n+1){background:#2b2945}
+.gelap .grid-2>.glass-card:nth-child(2),.gelap .kanban-col:nth-child(3n+2){background:#3a2b24}
+.gelap .kanban-col:nth-child(3n){background:#1f3330}
+.gelap .hero-stats{color:var(--ink-primary)}
+.gelap .bar-day span{background:#1c1823}
+.gelap .btn-ghost{background:#3a3446;color:#fff}
