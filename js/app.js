@@ -80,7 +80,7 @@ window.Planner = window.Planner || {};
     if (saveStatus) saveStatus.textContent = T.saved;
 
     const langBtn = document.getElementById('lang-toggle-btn');
-    if (langBtn) langBtn.textContent = state.profile.language === 'zh' ? 'EN' : '中';
+    if (langBtn) langBtn.textContent = state.profile.language === 'en' ? 'ID' : 'EN';
 
     const settingsBtn = document.getElementById('settings-btn');
     if (settingsBtn) settingsBtn.innerHTML = Icons.get('sliders');
@@ -169,7 +169,7 @@ window.Planner = window.Planner || {};
     document.getElementById('year-logo-btn')?.addEventListener('click', () => Store.setPage('today'));
     document.getElementById('lang-toggle-btn')?.addEventListener('click', () => {
       const cur = Store.getState().profile.language;
-      Store.updateProfile({ language: cur === 'zh' ? 'en' : 'zh' });
+      Store.updateProfile({ language: cur === 'en' ? 'id' : 'en' });
     });
 
     document.getElementById('mobile-menu-btn')?.addEventListener('click', openMobileDrawer);

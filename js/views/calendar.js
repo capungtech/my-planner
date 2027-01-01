@@ -47,7 +47,7 @@ window.Planner = window.Planner || {};
 
     const selDay = Store.ensureDay(selectedDate);
     const selProg = Store.getDayProgress(selectedDate);
-    const monthLabel = lang === 'en' ? `${T.monthsFull[month - 1]} ${year}` : `${year}年 ${T.monthsFull[month - 1]}`;
+    const monthLabel = lang === 'en' ? `${T.monthsFull[month - 1]} ${year}` : `${T.monthsFull[month - 1]} ${year}`;
 
     container.innerHTML = `
       <div class="page-view calendar-view">

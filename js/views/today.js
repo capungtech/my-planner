@@ -16,14 +16,14 @@ window.Planner = window.Planner || {};
 
   function renderStatusPills(stats, T) {
     const lang = window.Planner.I18n.getLang();
-    const streakHtml = lang === 'zh'
-      ? `<span>🔥</span> 连续 <strong>${stats.currentStreak}</strong> 天`
+    const streakHtml = lang !== 'en'
+      ? `<span>🔥</span> <strong>${stats.currentStreak}</strong> hari beruntun`
       : `<span>🔥</span><strong>${stats.currentStreak}</strong> day streak`;
-    const pointsHtml = lang === 'zh'
-      ? `<strong>${stats.points.toLocaleString()}</strong> 积分`
+    const pointsHtml = lang !== 'en'
+      ? `<strong>${stats.points.toLocaleString()}</strong> poin`
       : `<strong>${stats.points.toLocaleString()}</strong> points`;
-    const levelHtml = lang === 'zh'
-      ? `等级 <strong>${stats.level}</strong>`
+    const levelHtml = lang !== 'en'
+      ? `Level <strong>${stats.level}</strong>`
       : `Level <strong>${stats.level}</strong>`;
     return `
       <div class="status-pills">

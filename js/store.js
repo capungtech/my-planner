@@ -28,12 +28,12 @@ window.Planner = window.Planner || {};
     const todayStr = toISODate(new Date());
     return {
       profile: {
-        name: '垂垂猫',
+        name: 'Teman',
         year: 2027,
-        wordOfYear: '由你定义',
+        wordOfYear: 'Tentukan sendiri',
         wordOfYearEn: 'up to you',
         currency: '¥',
-        language: 'en',
+        language: 'id',
         themeMode: 'dusk', // 'auto' | 'dawn' | 'day' | 'dusk' | 'night'
         companion: 'kitty', // 'kitty' | 'melody' | 'kuromi'
         savingsTarget: 50000
@@ -97,7 +97,7 @@ window.Planner = window.Planner || {};
 
   function persist() {
     const statusEl = document.getElementById('save-status');
-    const lang = state.profile.language || 'zh';
+    const lang = state.profile.language || 'id';
     if (statusEl) {
       statusEl.textContent = window.Planner.I18n.dict[lang].saving;
     }
@@ -109,7 +109,7 @@ window.Planner = window.Planner || {};
     clearTimeout(saveTimer);
     saveTimer = setTimeout(() => {
       if (statusEl) {
-        const curLang = state.profile.language || 'zh';
+        const curLang = state.profile.language || 'id';
         statusEl.textContent = window.Planner.I18n.dict[curLang].saved;
       }
     }, 320);
@@ -347,7 +347,7 @@ window.Planner = window.Planner || {};
     // 13-peak mountain range data: Dec of (year - 1) + Jan..Dec of year
     const yr = Number(state.profile.year) || 2027;
     const rangeMonths = [];
-    rangeMonths.push({ ym: `${yr - 1}-12`, labelEn: `Dec '${String(yr - 1).slice(-2)}`, labelZh: `${String(yr - 1).slice(-2)}年12月` });
+    rangeMonths.push({ ym: `${yr - 1}-12`, labelEn: `Dec '${String(yr - 1).slice(-2)}`, labelZh: `Des '${String(yr - 1).slice(-2)}` });
     for (let m = 1; m <= 12; m++) {
       rangeMonths.push({
         ym: `${yr}-${String(m).padStart(2, '0')}`,
@@ -454,7 +454,7 @@ window.Planner = window.Planner || {};
     getDisplayWordOfYear() {
       return state.profile.language === 'en'
         ? (state.profile.wordOfYearEn || 'up to you')
-        : (state.profile.wordOfYear || '由你定义');
+        : (state.profile.wordOfYear || 'Tentukan sendiri');
     },
 
     // Priority

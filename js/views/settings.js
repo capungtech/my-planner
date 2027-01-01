@@ -31,13 +31,13 @@ window.Planner = window.Planner || {};
             <div class="field-group">
               <label class="field-label">${esc(T.settings.currencyLabel)}</label>
               <select class="glass-select" id="set-currency" style="width:100%;">
-                ${['¥', '$', '₹', '€', '£'].map((sym) => `<option value="${sym}" ${p.currency === sym ? 'selected' : ''}>${sym}</option>`).join('')}
+                ${['$','Rp'].map((sym) => `<option value="${sym}" ${p.currency === sym ? 'selected' : ''}>${sym}</option>`).join('')}
               </select>
             </div>
             <div class="field-group">
               <label class="field-label">${esc(T.settings.languageLabel)}</label>
               <select class="glass-select" id="set-lang" style="width:100%;">
-                <option value="zh" ${p.language === 'zh' ? 'selected' : ''}>中文</option>
+                <option value="id" ${p.language !== 'en' ? 'selected' : ''}>Indonesia</option>
                 <option value="en" ${p.language === 'en' ? 'selected' : ''}>English</option>
               </select>
             </div>
@@ -67,7 +67,7 @@ window.Planner = window.Planner || {};
         modalEl.querySelector('#settings-form').addEventListener('submit', (e) => {
           e.preventDefault();
           Store.updateProfile({
-            name: modalEl.querySelector('#set-name').value.trim() || '垂垂猫',
+            name: modalEl.querySelector('#set-name').value.trim() || 'Teman',
             year: Number(modalEl.querySelector('#set-year').value) || 2027,
             currency: modalEl.querySelector('#set-currency').value,
             language: modalEl.querySelector('#set-lang').value
